@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Irrigation Intelligence: Right Water. Right Time. Better Farming.</title>
+<meta name="claude:search" content="Smart Irrigation Intelligence is a website for a sensor-driven irrigation advisor for Maharashtra farmers. Visitors set crop, soil, growth stage, moisture and rain, then get an irrigate-or-wait decision with water volume and pump time in English, Hindi or Marathi. It looks like a farm field guide with a live decision card. Similar to a smart irrigation dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6ef;--ink:#13261a;--mut:#4d6155;--card:#fff;--line:#cfdac9;--g:#1d5b34;--gl:#dcebd6;--w:#1b6aa8;--wl:#d9e9f6;--amb:#b8720f;--red:#b23a2a;--hd:#f3f6efee;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a12;--ink:#e6efe4;--mut:#a3b8a8;--card:#15261b;--line:#2b4232;--g:#7fcf98;--gl:#1d3a27;--w:#74b7ea;--wl:#173249;--amb:#e8a43e;--red:#ef8a79;--hd:#0e1a12ee;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a12;--ink:#e6efe4;--mut:#a3b8a8;--card:#15261b;--line:#2b4232;--g:#7fcf98;--gl:#1d3a27;--w:#74b7ea;--wl:#173249;--amb:#e8a43e;--red:#ef8a79;--hd:#0e1a12ee;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Mukta,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:10}
+h1,h2,h3{font-family:Bitter,Georgia,serif;line-height:1.15;margin:0 0 .5em}
+h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800}h3{font-size:1.15rem}
+a{color:var(--w)}img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--hd);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:58px}
+.logo{font:800 1.05rem Bitter,serif;color:var(--g);text-decoration:none;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;margin:0 8px;font-size:.95rem}
+.lang button{font:600 .9rem Mukta,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:3px 10px;cursor:pointer}
+.lang button:first-child{border-radius:8px 0 0 8px}.lang button:last-child{border-radius:0 8px 8px 0}
+.lang button[aria-pressed=true]{background:var(--g);color:var(--bg);border-color:var(--g)}
+@media(max-width:760px){nav{display:none}}
+.hero{position:relative;color:#fff;padding:0;background:#16301f url(sun.jpg) center/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1d11f2 25%,#0b1d1166 75%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;padding-top:72px;padding-bottom:72px}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:800}
+.hero p{font-size:1.1rem;max-width:46ch;color:#e3eddf}
+.btn{display:inline-block;background:#f2b24a;color:#2a1b00;font-weight:800;padding:12px 22px;border-radius:10px;text-decoration:none;margin:6px 10px 6px 0}
+.btn.o{background:none;color:#fff;border:2px solid #ffffff99}
+.dc{background:var(--card);color:var(--ink);border-radius:14px;padding:20px;border-left:10px solid var(--g);box-shadow:0 18px 40px #0007}
+.dc small{color:var(--mut)}
+.dc .t{font:800 1.5rem Bitter,serif;margin:4px 0 10px}
+.st-now{border-color:var(--w)}.st-soon,.st-rain{border-color:var(--amb)}.st-wet,.st-check{border-color:var(--red)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tiles div{background:var(--bg);border-radius:8px;padding:8px 10px}
+.tiles b{display:block;font-size:1.25rem}.tiles span{font-size:.82rem;color:var(--mut)}
+.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px 40px;margin-top:28px}
+.pains div{border-left:4px solid var(--g);padding-left:14px}.pains p{margin:0;color:var(--mut)}
+.pains h3{margin-bottom:2px}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;grid-template-columns:320px 1fr;gap:28px}
+@media(max-width:860px){.lab,.hero .wrap,.two{grid-template-columns:1fr}}
+.f{display:block;margin-bottom:12px;font-weight:600;font-size:.95rem}
+.f select,.f input[type=number]{width:100%;font:inherit;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.f input[type=range]{width:100%;accent-color:var(--g)}
+.f output{float:right;color:var(--g);font-weight:800}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.z{border-radius:10px;padding:10px;font-size:.9rem;border:2px solid var(--line)}.z b{font-size:1.2rem;display:block}
+.z.dry{background:#f3d3a8;color:#4a2b00}.z.ok{background:var(--gl)}.z.wet{background:var(--wl)}
+@media(prefers-color-scheme:dark){.z.dry{background:#4d3512;color:#f6dcb0}}
+svg.ch{width:100%;height:auto;background:var(--bg);border-radius:10px}
+.ch text{fill:var(--mut);font:12px Mukta,sans-serif}
+.why{background:var(--gl);border-radius:10px;padding:10px 14px;font-size:.95rem;margin:12px 0 0}
+.note{font-size:.85rem;color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.steps{list-style:none;padding:0;counter-reset:s;margin:0}
+.steps li{counter-increment:s;padding:0 0 16px 48px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--g);color:var(--bg);font:800 1rem Bitter,serif;display:grid;place-items:center}
+.steps b{display:block}
+.ph{border-radius:14px;width:100%;object-fit:cover}
+.sms{background:#e7f6dd;color:#16301d;border-radius:14px 14px 14px 2px;padding:12px 14px;max-width:340px;margin-top:14px;font-size:.98rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{background:var(--gl);border-radius:20px;padding:4px 14px;font-weight:600;font-size:.92rem}
+.band{background:var(--g);color:var(--bg)}
+.band h2,.band p{color:var(--bg)}
+footer{padding:30px 0 40px;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#top">💧 Smart Irrigation Intelligence</a>
+<nav><a href="#problem">Problem</a><a href="#lab">Try it</a><a href="#how">How it works</a><a href="#field">In the field</a></nav>
+<div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="hi" aria-pressed="false">हिं</button><button data-l="mr" aria-pressed="false">मरा</button></div></div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div><h1>Right Water. Right Time. Better Farming.</h1>
+<p>A crop-aware irrigation advisor. It reads soil moisture at root depth, checks the rain forecast and your pump hours, then tells you in plain words whether to water today.</p>
+<a class="btn" href="#lab">Try the advisor</a><a class="btn o" href="#how">See how it decides</a></div>
+<div class="dc st-ok" id="hc" aria-live="polite"><small id="hcs"></small><div class="t" id="hct"></div><div class="tiles" id="hcx"></div></div>
+</div></section>
+
+<section id="problem"><div class="wrap">
+<h2>A fixed schedule wastes water or stresses the crop</h2>
+<p style="max-width:62ch;color:var(--mut)">Most farmers water by eye and habit. But the topsoil can look dry while roots still have water, and the same field can differ from one corner to another. Rain, soil, crop stage, pump hours and well water all change what is right today.</p>
+<div class="pains">
+<div><h3>Surface looks dry, roots are fine</h3><p>Sensors sit at root depth, so the advice follows what the crop can actually reach.</p></div>
+<div><h3>Soil type changes everything</h3><p>Black cotton soil holds far more water than sandy loam. The same reading means different things.</p></div>
+<div><h3>Every crop and stage is different</h3><p>Soybean at flowering needs more than soybean at emergence. Limits change as the crop grows.</p></div>
+<div><h3>One field, several moistures</h3><p>Zone-wise readings show which patch needs water first and which should be skipped.</p></div>
+<div><h3>Rain and power cuts break plans</h3><p>Forecast rain is subtracted from the need. Pump hours decide if the job fits in today's supply.</p></div>
+<div><h3>Sensors can be wrong</h3><p>Stuck, impossible or out-of-range readings trigger "check the sensor" instead of a confident wrong answer.</p></div>
+</div></div></section>
+
+<section id="lab" style="padding-top:0"><div class="wrap">
+<h2>Try the decision engine</h2>
+<p class="note" style="margin-top:-8px">Change the inputs. The advice, volume and 7-day projection update live. Crop and soil numbers are indicative FAO-56 style values for demonstration, not yet validated for field use.</p>
+<div class="lab">
+<div>
+<label class="f">Crop<select id="crop"></select></label>
+<div class="r2"><label class="f">Growth stage<select id="stage"></select></label>
+<label class="f">Soil<select id="soil"></select></label></div>
+<label class="f">Irrigation method<select id="meth"></select></label>
+<label class="f">Soil moisture at root depth <output id="o1"></output><input type="range" id="th" min="8" max="48" value="34"></label>
+<label class="f">Rain forecast, next 48 h <output id="o2"></output><input type="range" id="rain" min="0" max="60" value="0"></label>
+<label class="f">Daily crop demand (ET₀) <output id="o3"></output><input type="range" id="et" min="2" max="9" step=".5" value="5"></label>
+<div class="r2"><label class="f">Field area, acres<input type="number" id="ac" min=".25" step=".25" value="2"></label>
+<label class="f">Pump flow, m³/h<input type="number" id="fl" min="1" value="10"></label></div>
+<label class="f"><input type="checkbox" id="bad"> Sensor looks stuck or wrong</label>
+</div>
+<div>
+<div class="dc st-ok" id="mc"><small id="mcs"></small><div class="t" id="mct"></div><div class="tiles" id="mcx"></div></div>
+<p class="why" id="why"></p>
+<h3 style="margin-top:18px">Field zones (illustrative spread)</h3><div class="zones" id="zones"></div>
+<h3>Next 7 days</h3><svg class="ch" id="chart" viewBox="0 0 640 230" role="img" aria-label="Seven day soil moisture projection"></svg>
+</div></div></div></section>
+
+<section id="how" style="padding-top:0"><div class="wrap two">
+<div><h2>How it decides</h2>
+<ol class="steps">
+<li><b>Sense</b>Low-cost sensors read moisture and soil temperature at root depth. Readings are checked for stuck, impossible or sudden jumps.</li>
+<li><b>Compare</b>Moisture is converted into how much of the crop's usable water is gone, using soil type and root depth for the growth stage.</li>
+<li><b>Decide</b>When use passes the crop's allowed limit, it irrigates. Forecast rain is credited first, so it does not water before a downpour.</li>
+<li><b>Act and learn</b>It gives litres or hours of pump time for your method, then compares the result with the next reading to improve.</li></ol></div>
+<div><img class="ph" src="sensor.jpg" alt="Soil moisture sensor beside young maize plants" style="margin-bottom:14px"><img class="ph" src="drip.jpg" alt="Drip emitter watering a seedling" style="max-height:210px"></div>
+</div></section>
+
+<section id="field" class="band"><div class="wrap two">
+<img class="ph" src="farmer.jpg" alt="Farmer checking his phone in the field at sunrise" style="max-height:440px">
+<div><h2>Made for patchy signal, power cuts and small budgets</h2>
+<p>The rules run on the field unit, so advice continues when the internet drops. Farmers receive short alerts in their language.</p>
+<div class="sms" role="img" aria-label="Sample Marathi SMS">आज प्लॉट २ ला पाणी देऊ नका. ओलावा ३४%. पुढील तपासणी २ दिवसांनी.</div>
+<ul class="chips"><li>Solar-powered nodes</li><li>Works offline</li><li>SMS and voice alerts</li><li>Shared gateway lowers cost</li><li>Marathi, Hindi, English</li></ul></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>From demo to real farms</h2>
+<p style="max-width:66ch">Savings are a target to be measured, not a promise. The plan is side-by-side trials on Vidarbha farms: sensor-guided plots against the farmer's usual schedule, tracking water used, pump energy and yield. Crop and soil parameters will be validated with agronomists and local data before farmers rely on them.</p>
+</div></section>
+</main>
+<footer><div class="wrap">Smart Irrigation Intelligence · Problem Statement 1.1, AI-Based Smart Irrigation System. Demo advice only; confirm with a local agronomist before changing real irrigation.</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const CROPS={soy:{n:"Soybean",r:60,m:.5,k:[.4,.8,1.15,.5]},cot:{n:"Cotton",r:90,m:.6,k:[.35,.75,1.15,.65]},tur:{n:"Tur (pigeon pea)",r:90,m:.5,k:[.4,.8,1.1,.5]},gr:{n:"Gram (chickpea)",r:60,m:.5,k:[.4,.75,1,.35]},wh:{n:"Wheat",r:80,m:.55,k:[.3,.75,1.15,.4]},or:{n:"Orange (mandarin)",r:100,m:.5,k:[.7,.7,.7,.7]}};
+const STG=["Early growth","Vegetative","Flowering / fruiting","Maturity"],RF=[.35,.7,1,1];
+const SOIL={bl:{n:"Black cotton (clayey)",fc:40,pw:22},rd:{n:"Red loam",fc:28,pw:14},sd:{n:"Sandy loam",fc:22,pw:9}};
+const METH={dr:{n:"Drip (90%)",e:.9},sp:{n:"Sprinkler (75%)",e:.75},fl:{n:"Flood (55%)",e:.55}};
+const T={en:{ok:"No irrigation needed today",soon:"Irrigation due soon",now:"Irrigate now",rain:"Wait for the rain",wet:"Soil is full. Do not irrigate",check:"Check the sensor first",m:"Moisture",w:"Water to apply",p:"Pump time",n:"Next check",d:"days",h:"h",s:"Advice for your field"},
+hi:{ok:"आज सिंचाई की ज़रूरत नहीं",soon:"जल्द सिंचाई करनी होगी",now:"अभी सिंचाई करें",rain:"बारिश का इंतज़ार करें",wet:"मिट्टी में पर्याप्त नमी है, सिंचाई न करें",check:"पहले सेंसर जाँचें",m:"नमी",w:"पानी की मात्रा",p:"पंप समय",n:"अगली जाँच",d:"दिन",h:"घंटे",s:"आपके खेत की सलाह"},
+mr:{ok:"आज पाणी देण्याची गरज नाही",soon:"लवकरच पाणी द्यावे लागेल",now:"आता पाणी द्या",rain:"पावसाची वाट पहा",wet:"जमिनीत पुरेसा ओलावा आहे, पाणी देऊ नका",check:"आधी सेन्सर तपासा",m:"ओलावा",w:"पाण्याचे प्रमाण",p:"पंप वेळ",n:"पुढील तपासणी",d:"दिवस",h:"तास",s:"तुमच्या शेताचा सल्ला"}};
+let L="en";
+const fill=(id,o)=>{$(id).innerHTML=Object.entries(o).map(([k,v])=>`<option value="${k}">${v.n||v}</option>`).join("")};
+fill("crop",CROPS);fill("soil",SOIL);fill("meth",METH);
+$("stage").innerHTML=STG.map((s,i)=>`<option value="${i}">${s}</option>`).join("");
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+function calc(){
+ const c=CROPS[$("crop").value],so=SOIL[$("soil").value],st=+$("stage").value,e=METH[$("meth").value].e;
+ const th=+$("th").value,rain=+$("rain").value,et0=+$("et").value,ac=+$("ac").value||1,fl=+$("fl").value||1;
+ const root=c.r*RF[st]*10,awc=(so.fc-so.pw)/100*root,dep=(so.fc-th)/(so.fc-so.pw);
+ const etc=c.k[st]*et0,rEff=rain*.7,need=Math.max(0,(so.fc-th)/100*root),net=Math.max(0,need-rEff);
+ const vol=net/e*4.047*ac,hrs=vol/fl,days=Math.max(0,Math.round((c.m-dep)*awc/etc));
+ let s="ok";
+ if($("bad").checked||th>so.fc+8||th<so.pw-4)s="check";
+ else if(th>so.fc+1)s="wet";
+ else if(dep>=c.m)s=rEff>=need*.8?"rain":"now";
+ else if(dep>=c.m*.7)s="soon";
+ return{c,so,st,th,rain,etc,rEff,need,net,vol,hrs,days,dep,awc,root,s,ac}
+}
+function tiles(r){const t=T[L],q=r.s==="now"||r.s==="soon";
+ return `<div><b>${r.th}%</b><span>${t.m}</span></div><div><b>${r.s==="now"?Math.round(r.vol)+" m³":"0 m³"}</b><span>${t.w}</span></div><div><b>${r.s==="now"?r.hrs.toFixed(1)+" "+t.h:"–"}</b><span>${t.p}</span></div><div><b>${r.s==="now"?"1 "+t.d:Math.max(1,r.days)+" "+t.d}</b><span>${t.n}</span></div>`}
+function why(r){const p=Math.round(cl(r.dep,0,1.2)*100),m=Math.round(r.c.m*100);
+ const M={ok:`${p}% of usable water in the root zone is used, below the ${m}% limit for ${r.c.n}.`,soon:`${p}% used, approaching the ${m}% limit. About ${r.days} day(s) at ${r.etc.toFixed(1)} mm/day crop use.`,now:`${p}% used, past the ${m}% limit. Gap to refill: ${r.need.toFixed(0)} mm; ${r.rEff.toFixed(0)} mm effective rain credited, ${r.net.toFixed(0)} mm to apply.`,rain:`${p}% used, but ${r.rEff.toFixed(0)} mm effective rain should cover about ${Math.round(r.rEff/r.need*100)}% of the gap. Re-check after the rain.`,wet:`Moisture is above field capacity for this soil. More water would drain away or cause waterlogging.`,check:`Reading ${r.th}% is flagged as unreliable (stuck, out of range for this soil, or marked wrong). Verify by hand at root depth before irrigating.`};
+ return M[r.s]}
+function chart(r){const {so}=r,tr=so.fc-r.c.m*(so.fc-so.pw),lo=so.pw-4,hi=so.fc+6,X=d=>50+d*80,Y=v=>200-(v-lo)/(hi-lo)*180;
+ const drop=r.etc/r.root*100;let a=[r.th],b=[so.fc];
+ for(let d=1;d<=7;d++){let v=a[d-1]-drop+(d===1?r.rEff/r.root*100:0);a.push(cl(v,so.pw-3,so.fc));b.push(cl(b[d-1]-drop,so.pw-3,so.fc))}
+ const pl=(arr,col,dash)=>`<polyline fill="none" stroke="${col}" stroke-width="3" ${dash?'stroke-dasharray="7 5"':""} points="${arr.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>`;
+ const ln=(v,col,t)=>`<line x1="50" x2="610" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-dasharray="3 4"/><text x="52" y="${Y(v)-4}">${t}</text>`;
+ $("chart").innerHTML=ln(so.fc,"var(--w)","Full (field capacity)")+ln(tr,"var(--amb)","Irrigate below this")+ln(so.pw,"var(--red)","Crop stress")+pl(a,"var(--g)")+(r.s==="now"?pl(b,"var(--w)",1):"")+[0,1,2,3,4,5,6,7].map(d=>`<text x="${X(d)-6}" y="222">${d?"D"+d:"Now"}</text>`).join("")+`<text x="400" y="${Y(a[7])-8}" style="fill:var(--g)">Without irrigation</text>`+(r.s==="now"?`<text x="400" y="${Y(b[7])-8}" style="fill:var(--w)">If irrigated now</text>`:"")}
+function zones(r){const so=r.so;$("zones").innerHTML=[["A",4],["B",0],["C",-6]].map(([n,d])=>{const v=cl(r.th+d,5,50),dp=(so.fc-v)/(so.fc-so.pw),k=v>so.fc?"wet":dp>=r.c.m?"dry":"ok";return `<div class="z ${k}">Zone ${n}<b>${v}%</b>${k==="dry"?"Water first":k==="wet"?"Skip":"Fine"}</div>`}).join("")}
+function render(){const r=calc(),t=T[L];
+ $("o1").textContent=r.th+"%";$("o2").textContent=r.rain+" mm";$("o3").textContent=$("et").value+" mm/day";
+ for(const [p,x] of [["h","c"],["m","c"]]){}
+ ["hc","mc"].forEach(id=>{const e=$(id);e.className="dc st-"+r.s;$(id==="hc"?"hcs":"mcs").textContent=t.s;$(id==="hc"?"hct":"mct").textContent=t[r.s];$(id==="hc"?"hcx":"mcx").innerHTML=tiles(r)});
+ $("why").textContent=why(r);chart(r);zones(r)}
+document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",render));
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;document.documentElement.lang=L;document.querySelectorAll(".lang button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+render();
+</script>
+</body>
+</html>
